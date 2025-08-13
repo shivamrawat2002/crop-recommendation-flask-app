@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML API</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Pacifico&display=swap" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="login">
+        <h1>Crop Prediction Model</h1>
+        <form action = "{{url_for('predict')}}" method = "post">
+            <input type = "text" name = "N" placeholder = "Nitrogen" required="required"/>
+            <input type = "text" name = "P" placeholder = "Phosphorus" required="required"/>
+            <input type = "text" name = "K" placeholder = "Potassium" required="required"/>
+            <input type = "text" name = "temp" placeholder = "Temperature" required="required"/>
+            <input type = "text" name = "humidity" placeholder = "Humidity" required="required"/>
+            <input type = "text" name = "ph" placeholder = "Ph" required="required"/>
+            <input type = "text" name = "rainfall" placeholder = "Rainfall" required="required">
+            <button type = "submit">Predict</button>
+        </form>
+        <br>
+        <h1 id="predi">
+            {{prediction_text}}
+        </h1>
+    </div>
+
+</body>
+</html>
